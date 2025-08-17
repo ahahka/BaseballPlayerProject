@@ -16,11 +16,23 @@ public class BaseballPlayerList {
         players.add(new BaseballPlayer(name, team, avg));
     }
 
+
+    public ArrayList<BaseballPlayer> getAllPlayersOnTeam(String team) {
+        ArrayList<BaseballPlayer> playersOnTeam = new ArrayList<>();
+
+        for (BaseballPlayer b:players) {
+            if(b.getTeam().equals(team)) {
+                playersOnTeam.add(b);
+            }
+        }
+        return playersOnTeam;
+    }
+
     public BaseballPlayer getHighestAvg(String team) {
-        BaseballPlayer max = new BaseballPlayer("None", "None", 0);
-        for (int i = 0; i < players.size(); i++) {
-            if (players.get(i).getTeam().equals(team) && players.get(i).getBattingAverage() > max.getBattingAverage()) {
-                max = players.get(i);
+        BaseballPlayer max = getAllPlayersOnTeam(team).get(0);
+        for (BaseballPlayer b: getAllPlayersOnTeam(team)) {
+            if (b.getBattingAverage() > max.getBattingAverage()){
+                max = b;
             }
         }
         return max;

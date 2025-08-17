@@ -1,4 +1,4 @@
-import java.util.List;
+
 class TestMain {
 public static void main(String[] args) {
 BaseballPlayerList myList = new BaseballPlayerList();
@@ -15,15 +15,11 @@ System.out.println(myList.getHighestAvg("Angels"));
 System.out.println(myList.getHighestAvg("Dodgers"));
 BaseballPlayer b1 = new BaseballPlayer("Mike Trout", "Angels", .311);
 BaseballPlayer b2 = new BaseballPlayer("Wally Joyner", "Angels", .289);
-BaseballPlayer b3 = new BaseballPlayer("Mike Trout", "Angels", .311);
-BaseballPlayer b4 = new BaseballPlayer("Wally Joyner", "Angels", .250);
-System.out.println(b1.compareTo(b2));
-System.out.println(b1.compareTo(b3));
 
-Notice that when implementing the interface you have the option (any most times should take advantage of it) of defining the type of
-object a BaseballPlayer can be compared to. In most cases, you will want to compare objects of one type to each other, so you
-template the Comparable interface to work with BaseballPlayer's in this case.
-System.out.println(b2.compareTo(b4));
-System.out.println(b2.compareTo(b3));
+
+myList.add(b1.getName(), b1.getTeam(), b1.getBattingAverage());
+myList.add(b2.getName(), b2.getTeam(), b2.getBattingAverage());
+System.out.println(myList);
+
 }
 }
